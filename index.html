@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1230">
+<meta name="referrer" content="no-referrer">
+<title>التفاحة | تعلّم نطق الإنجليزية</title>
+<style>
+:root{--card:#131c45;--bd:rgba(251,191,36,.35);--cy:#ffd166;--red:#e11d2e;--gr:#3fa535;--mut:#94a3b8;--am:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+body{background:radial-gradient(circle at 50% 0,#1b2a66,#0b1230 70%);color:#f8fafc;min-height:100vh;padding-bottom:30px}
+.c{max-width:1000px;margin:0 auto;padding:12px}
+.card{background:rgba(19,28,69,.96);border:1px solid var(--bd);border-radius:20px;padding:18px;margin-bottom:12px}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:14px;color:#fff;background:linear-gradient(135deg,#3a4bb3,#24307a)}
+.btn:active{transform:scale(.97)}
+.b1{background:linear-gradient(135deg,#e11d2e,#b4121f)}.b2{background:linear-gradient(135deg,#3fa535,#2c7a25)}
+.b3{background:linear-gradient(135deg,#d97706,#f59e0b);color:#111}.b4{background:linear-gradient(135deg,#0d9488,#14b8a6);color:#041311}
+.b5{background:rgba(255,255,255,.07);border:1px solid var(--bd)}.sm{padding:6px 10px;font-size:12.5px}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:rgba(5,8,17,.85);color:#fff;font-size:15px}
+.hidden{display:none!important}
+h1{font-size:26px;margin:8px 0;text-shadow:0 2px 0 #b4121f}h2{font-size:19px;color:var(--cy);margin-bottom:4px}
+.mut{color:var(--mut);font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ctr{text-align:center;justify-content:center}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.lo{border:2px solid rgba(148,163,184,.25);border-radius:14px;padding:10px 6px;cursor:pointer;text-align:center;font-size:12px}
+.lo.on{border-color:var(--cy);background:rgba(251,191,36,.15)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
+@media(max-width:760px){.tabs{grid-template-columns:repeat(2,1fr)}.lv{grid-template-columns:1fr}}
+.tb{background:rgba(13,20,38,.9);border:1px solid var(--bd);color:var(--mut);padding:10px 6px;border-radius:12px;font-weight:700;cursor:pointer;font-size:12.5px}
+.tb.on{background:rgba(225,29,46,.3);color:#fff;border-color:var(--cy)}
+.chip{background:rgba(255,255,255,.07);border:1px solid var(--bd);padding:5px 11px;border-radius:99px;font-size:12.5px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:12px}
+.tile{border:1px solid var(--bd);border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;background:rgba(255,255,255,.04)}
+.tile.on{background:rgba(251,191,36,.2)}.tile b{display:block;font-size:22px;color:var(--cy);direction:ltr}.tile span{font-size:11px}
+.box{background:rgba(5,8,17,.7);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:10px 0;text-align:center}
+.wl{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;direction:ltr;margin:8px 0}.wl.l{justify-content:flex-start}
+.sp{position:relative;font-size:22px;font-weight:800;padding:5px 10px;border-radius:9px;background:rgba(255,255,255,.06);cursor:pointer;border:1px solid transparent;transition:.12s}
+.sm2 .sp,.sp.s{font-size:16px;padding:3px 7px}
+.sp.speaking{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#050811;transform:translateY(-3px) scale(1.08);box-shadow:0 0 16px rgba(245,158,11,.8)}
+.sp.ok{background:rgba(16,185,129,.25);border-color:#10b981;color:#6ee7b7}.sp.bad{background:rgba(239,68,68,.25);border-color:#ef4444;color:#fca5a5}
+.chipS{min-width:68px;padding:14px;border-radius:14px;font-size:28px;font-weight:900;background:rgba(58,75,179,.3);border:2px solid #6b7bff;color:#fff;cursor:pointer}
+.chipS.lit{background:var(--cy);color:#111}
+.ex{margin-top:12px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.4);border-radius:16px;padding:14px}
+.sub{background:rgba(255,255,255,.05);border:1px solid var(--bd);border-radius:12px;padding:10px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ltr{direction:ltr;display:inline-block}.feed{max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px;background:rgba(0,0,0,.3);border-radius:12px;margin:10px 0}
+.msg{padding:9px 12px;border-radius:12px;max-width:90%;font-size:14px}.ai{align-self:flex-start;background:rgba(251,191,36,.15)}.us{align-self:flex-end;background:rgba(58,75,179,.4)}
+.xs{display:inline-block;padding:8px 14px;margin:3px;border-radius:12px;font-size:24px;font-weight:900;border:2px solid var(--cy);cursor:pointer;direction:ltr}
+.xv{color:#f472b6;text-decoration:underline}.xsl{color:#64748b;border-bottom:2px dashed #ef4444}
+.logo{display:inline-flex;width:38px;height:38px;border-radius:50%;background:var(--red);border:2px solid #fff;align-items:center;justify-content:center;font-size:20px}
+#splash{position:fixed;inset:0;z-index:99;background:#0b1230;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;animation:out .6s ease 1.2s forwards}
+#splash i{font-size:80px;font-style:normal}#splash h2{font-size:32px;color:#ff4d5a}
+@keyframes out{to{opacity:0;visibility:hidden}}
+@media print{body{background:#fff;color:#000}.tabs,.topbar,#login,#splash,.nop{display:none!important}.cert{border:2px solid #000}}
+</style>
+</head>
+<body>
+<div id="splash"><i>🍎</i><h2>التفاحة</h2><p class="mut">كل ما تحتاجه من خدمات طلابية في مكان واحد</p></div>
+
+<div id="login" class="c"><div class="card ctr" style="max-width:540px;margin:20px auto">
+  <div style="font-size:70px">🍎</div>
+  <div class="chip" style="display:inline-block;color:var(--cy)">قناة التفاحة التعليمية • English Phonics</div>
+  <h1>تعلّم نطق الإنجليزية مع التفاحة</h1>
+  <p class="mut" style="margin-bottom:12px">صوت حرف نقي • نطق بطيء وعادي • مؤشر قراءة حي • كلمات جديدة كل مرة</p>
+  <details style="text-align:right;margin-bottom:10px"><summary style="cursor:pointer;color:var(--am);font-weight:700">🎓 أريد شهادة باسمي (اختياري)</summary>
+    <input id="nm" placeholder="الاسم" maxlength="30" style="margin:8px 0"><input id="gr" placeholder="الصف" maxlength="12">
+  </details>
+  <div style="text-align:right;font-weight:700;color:var(--cy)">🚀 اختر المستوى:</div>
+  <div class="lv">
+    <div class="lo on" data-lv="1"><div style="font-size:22px">🌱</div><b>الأول</b><br>مبتدئ: أصوات A-Z</div>
+    <div class="lo" data-lv="2"><div style="font-size:22px">🚀</div><b>الثاني</b><br>متوسط: مقاطع وجمل</div>
+    <div class="lo" data-lv="3"><div style="font-size:22px">👑</div><b>الثالث</b><br>متقدم: طلاقة</div>
+  </div>
+  <p class="mut" style="margin-bottom:10px">🔒 لا نحفظ أسماء الطلاب. يُحفظ تقدّمك دون اسم على جهازك فقط.</p>
+  <button class="btn b1" style="width:100%;font-size:16px;padding:14px" onclick="startApp()">ابدأ التعلّم الآن ◀</button>
+</div></div>
+
+<div id="app" class="c hidden">
+  <div class="card topbar row" style="justify-content:space-between">
+    <div class="row"><span class="logo">🍎</span><div><b id="dn">طالب</b><div class="mut">الصف: <span id="dg">عام</span> • <span id="dl" style="color:var(--cy)"></span></div></div></div>
+    <div class="row">
+      <span class="chip">⭐ <span id="stars">0</span></span><span class="chip">🔥 <span id="streak">1</span></span><span class="chip">🎯 <span id="acc">100%</span></span>
+      <button class="btn b5 sm" id="slowBtn" onclick="toggleSlow()">🐢 نطق عادي</button>
+      <button class="btn b5 sm" onclick="reshuffle()">🎲 جديد</button>
+      <button class="btn b5 sm" onclick="switchStudent()">🔄 تبديل</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tb on" data-t="letters">1️⃣ أصوات الحروف</button><button class="tb" data-t="blend">2️⃣ دمج الكلمات</button>
+    <button class="tb" data-t="sent">3️⃣ قراءة الجمل 🎤</button><button class="tb" data-t="studio">✨ استوديو الكلمات</button>
+    <button class="tb" data-t="quiz">🏆 التحدي والشهادة</button><button class="tb" data-t="xray">🔬 أشعة X</button>
+    <button class="tb" data-t="role">💬 محادثة</button><button class="tb" data-t="vault">🎒 حقيبتي (<span id="vc">0</span>)</button>
+  </div>
+
+  <div id="t-letters" class="card tab">
+    <div class="row" style="justify-content:space-between"><div><h2>أصوات الحروف</h2><p class="mut">صوت واحد نقي، عادي أو بطيء</p></div><button class="btn b3" onclick="expand('x1')">✨ كلمات وجمل جديدة</button></div>
+    <div class="box row" style="justify-content:space-between;text-align:right">
+      <div><div class="row"><b id="lb" class="ltr" style="font-size:42px;color:var(--cy)">A a</b><div><b id="ls"></b><div class="mut" id="lt"></div></div></div>
+        <div class="row" style="margin-top:10px"><button class="btn b1" onclick="sayLetter(0)">🔊 انطق الحرف</button><button class="btn b4" onclick="sayLetter(1)">🐢 ببطء</button></div></div>
+      <div class="ctr"><div class="mut">الكلمة المثال</div><b id="le" class="ltr" style="font-size:26px;color:var(--am)"></b><div id="la"></div>
+        <div class="row ctr" style="margin-top:8px"><button class="btn b2" onclick="sayLetterWord(0)">🔊 الكلمة</button><button class="btn b4" onclick="sayLetterWord(1)">🐢 ببطء</button></div></div>
+    </div>
+    <div id="x1" class="ex hidden"></div>
+    <div class="grid" id="lg"></div>
+  </div>
+
+  <div id="t-blend" class="card tab hidden">
+    <div class="row" style="justify-content:space-between"><div><h2>مختبر دمج الأصوات</h2><p class="mut">اضغط كل مقطع ثم ادمج الكلمة</p></div><div class="row"><span class="chip" id="bp"></span><button class="btn b3" onclick="expand('x2')">✨ كلمات جديدة</button></div></div>
+    <div class="box"><div id="bm" style="color:var(--am);font-weight:700"></div><div class="wl" id="bt" style="gap:10px;margin:14px 0"></div>
+      <div class="row ctr"><button class="btn b5" onclick="blendSteps()">1️⃣ مقطعاً بمقطع</button><button class="btn" onclick="blendWord(0)">2️⃣ ادمج 🔊</button><button class="btn b4" onclick="blendWord(1)">🐢 ببطء</button><button class="btn b2" onclick="nextBlend()">التالية ◀</button></div></div>
+    <div id="x2" class="ex hidden"></div>
+  </div>
+
+  <div id="t-sent" class="card tab hidden">
+    <div class="row" style="justify-content:space-between"><div><h2>قراءة الجمل ومصحّح النطق</h2><p class="mut">المؤشر يتحرك فوق كل كلمة أثناء النطق</p></div><div class="row"><button class="btn b3" onclick="expand('x3')">✨ جمل جديدة</button><button class="btn b5 sm" onclick="nextSent()">جملة جديدة ◀</button></div></div>
+    <div class="box"><div class="wl" id="sw"></div><div id="sa" style="color:var(--am);font-weight:700;margin-bottom:12px"></div>
+      <div class="row ctr"><button class="btn b1" onclick="saySent(0)">🔊 استمع</button><button class="btn b4" onclick="saySent(1)">🐢 ببطء</button><button class="btn" id="mic" style="background:#db2777" onclick="toggleMic()">🎤 اقرأ بصوتك</button></div>
+      <div id="sr" class="hidden" style="margin-top:14px;text-align:right"><b style="color:var(--cy)">📊 النتيجة:</b> <span class="chip" id="sc"></span>
+        <div class="mut" style="margin-top:6px">التقط الميكروفون: <b class="ltr" id="heard" style="color:#fff"></b></div><div id="sf" style="margin-top:6px"></div></div></div>
+    <div id="x3" class="ex hidden"></div>
+  </div>
+
+  <div id="t-studio" class="card tab hidden">
+    <h2>✨ استوديو الكلمات</h2><p class="mut" style="margin-bottom:10px">اكتب أي كلمة إنجليزية لتحصل على التعريف والجمل</p>
+    <div class="row"><input id="st" class="ltr" style="flex:1;min-width:200px" placeholder="Discover, Success, Travel..."><button class="btn b3" onclick="studio()">✨ ولّد</button></div>
+    <div class="row" style="margin:8px 0"><button class="btn b5 sm" onclick="qs('Discover')">Discover</button><button class="btn b5 sm" onclick="qs('Success')">Success</button><button class="btn b5 sm" onclick="qs('Confidence')">Confidence</button><button class="btn b5 sm" onclick="qs('Travel')">Travel</button></div>
+    <div id="so" class="box hidden" style="text-align:right"></div>
+  </div>
+
+  <div id="t-quiz" class="card tab hidden">
+    <div class="row" style="justify-content:space-between"><div><h2>🏆 تحدي الاستماع</h2><p class="mut">استمع واختر الكلمة الصحيحة</p></div><button class="btn b3" onclick="expand('x4')">✨ كلمات جديدة</button></div>
+    <div class="box"><div class="row ctr"><button class="btn" onclick="quizAudio(0)">🔊 استمع</button><button class="btn b4" onclick="quizAudio(1)">🐢 ببطء</button><button class="btn b5 sm" onclick="renderQuiz()">🔄 سؤال جديد</button></div>
+      <div id="qo" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px;direction:ltr"></div><div id="qf" style="margin-top:10px;font-weight:700"></div></div>
+    <div id="x4" class="ex hidden"></div>
+    <div class="cert ctr" style="margin-top:14px;padding:20px;border:2px dashed var(--am);border-radius:18px"><div style="font-size:40px">🍎🎓</div>
+      <h3 style="color:var(--am)">شهادة تشجيعية — قناة التفاحة التعليمية</h3><div class="mut ltr">t.me/Tofaha_Edu</div>
+      <p style="margin-top:6px">تُمنح للطالب/ـة: <b id="cn">طالب</b> (الصف: <b id="cg">عام</b>)</p>
+      <p class="mut">لإتمام تدريبات النطق في <span id="cl"></span> برصيد <span id="cs">0</span> نجمة.</p>
+      <button class="btn b3 sm nop" style="margin-top:8px" onclick="printCert()">🖨️ طباعة / حفظ PDF</button></div>
+  </div>
+
+  <div id="t-xray" class="card tab hidden">
+    <h2>🔬 أشعة X للكلمات</h2><p class="mut" style="margin-bottom:10px">اكتب كلمة لتقسيمها إلى مقاطع وكشف الحروف الصامتة</p>
+    <div class="row"><input id="xi" class="ltr" style="flex:1" placeholder="Knight, Education..."><button class="btn b1" onclick="xray()">🔬 افحص</button></div>
+    <div class="box"><div id="xb"></div><div class="mut" style="margin:8px 0"><span class="xv">حرف علة</span> • <span class="xsl">حرف صامت</span></div><div id="xe" style="line-height:1.7;margin-bottom:10px"></div>
+      <div class="row ctr"><button class="btn b2" onclick="xrayFull(0)">🔊 الكلمة</button><button class="btn b4" onclick="xrayFull(1)">🐢 ببطء</button></div></div>
+  </div>
+
+  <div id="t-role" class="card tab hidden">
+    <div class="row" style="justify-content:space-between"><div><h2>💬 مدرب المحادثة</h2><p class="mut">حوارات تدريبية مع مؤشر القراءة</p></div>
+      <select id="rs" style="width:auto" onchange="initRole()"><option value="g">🤝 التعارف</option><option value="c">☕ مقهى</option><option value="a">✈️ مطار</option><option value="i">💼 مقابلة عمل</option></select></div>
+    <div class="feed" id="rf"></div>
+    <div class="row"><input id="ri" class="ltr" style="flex:1;min-width:180px" placeholder="Write your reply in English..."><button class="btn" style="background:#db2777" id="rm" onclick="roleMic()">🎤 رد بصوتك</button><button class="btn b1" onclick="roleSend()">إرسال ◀</button></div>
+  </div>
+
+  <div id="t-vault" class="card tab hidden">
+    <div class="row" style="justify-content:space-between"><div><h2>🎒 حقيبة كلماتي</h2><p class="mut">ولّد كلمات جديدة واستمع لها</p></div><button class="btn b5 sm" onclick="clearVault()">🗑️ مسح</button></div>
+    <div class="row" style="margin:10px 0"><select id="vn" style="width:auto"><option value="8">8 كلمات</option><option value="15" selected>15 كلمة</option><option value="25">25 كلمة</option></select><button class="btn b3" onclick="genVault()">🚀 ولّد الآن</button></div>
+    <div id="vb" class="chip hidden" style="display:block;margin-bottom:8px;color:#6ee7b7"></div>
+    <div id="vl"></div>
+  </div>
+</div>
+
+<div class="c" style="padding-top:0"><div class="card ctr mut nop">
+  <div class="row ctr" style="margin-bottom:8px"><button class="btn b2 sm" onclick="openLink('https://t.me/MO3902')">💬 تلجرام</button>
+  <button class="btn sm" style="background:#128c7e" onclick="openLink('https://wa.me/967775365331')">📱 واتساب</button>
+  <button class="btn b5 sm" onclick="openLink('https://t.me/Tofaha_Edu')">📢 قناة التفاحة</button></div>
+  © 2026 قناة التفاحة التعليمية — جميع الحقوق محفوظة.
+</div></div>
+
+<script>
+var S={name:"زائر",grade:"عام",level:1,stars:0,scores:[],slow:false,li:0,bi:0,si:0,quiz:null,xw:"Knowledge",missed:[],streak:1,uid:0};
+var LS=0, timers=[], rec=null, recOn=false, vault=[], used={}, rpStep=0;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function clean(s,n){return String(s||"").replace(/[<>"&\\\r\n]/g,"").trim().slice(0,n)}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function jp(s,f){try{var p=JSON.parse(s);return p==null?f:p}catch(e){return f}}
+function shuffle(a,seed){a=a.slice();var s=seed||1;for(var i=a.length-1;i>0;i--){s=(Math.imul(1664525,s)+1013904223)>>>0;var j=s%(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* ---- sound fx ---- */
+var AC=null;
+function tone(f,d,dl){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=AC||new C();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(dl||0);o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.1,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function win(){tone(523,.14,0);tone(659,.14,.1);tone(784,.22,.2)}function lose(){tone(220,.16,0);tone(180,.2,.14)}
+
+/* ---- data ---- */
+var PH={a:"ah",b:"buh",c:"kuh",d:"duh",e:"eh",f:"fuh",g:"guh",h:"huh",i:"ih",j:"juh",k:"kuh",l:"luh",m:"muh",n:"nuh",o:"aw",p:"puh",q:"kwuh",r:"ruh",s:"suh",t:"tuh",u:"uh",v:"vuh",w:"wuh",x:"kuhs",y:"yuh",z:"zuh",ph:"fuh",sh:"shuh",ch:"chuh",th:"thuh",wh:"wuh",ee:"ee",oo:"ooh",ai:"ay",tion:"shun",ght:"tuh",kn:"nuh",wr:"ruh",know:"no",ledge:"lij",ing:"ing"};
+function pure(t){var c=String(t||"").trim().toLowerCase().split(/\s+/)[0];return PH[c]||c}
+var CUR={
+1:{name:"المستوى الأول (مبتدئ)",
+ L:[["A a","آ قصيرة","افتح الفم قليلاً وانطق صوتاً قصيراً.","Apple","تفاحة 🍎","ah"],["B b","بْ","أطبق الشفتين ثم أطلق الهواء.","Ball","كرة ⚽","buh"],["C c","كْ","ارفع مؤخرة اللسان كالكاف.","Cat","قطة 🐱","kuh"],["D d","دْ","طرف اللسان خلف الأسنان العلوية.","Dog","كلب 🐶","duh"],["E e","إِ خفيفة","ابتسم وانطق كسرة قصيرة.","Egg","بيضة 🥚","eh"],["F f","فْ","الأسنان العلوية على الشفة السفلية.","Fish","سمكة 🐟","fuh"],["G g","جْ مصرية","صوت حلقي قوي.","Goat","ماعز 🐐","guh"],["H h","هـْ","نفس دافئ من الحلق.","Hat","قبعة 🎩","huh"],["M m","مْ","أغلق الشفتين والصوت من الأنف.","Moon","قمر 🌙","muh"],["S s","سْ","صفير ناعم.","Sun","شمس ☀️","suh"],["T t","تْ","انقر بطرف اللسان بخفة.","Tiger","نمر 🐯","tuh"],["L l","لْ","طرف اللسان خلف الأسنان.","Lion","أسد 🦁","luh"],["R r","رْ إنجليزية","ارفع اللسان دون لمس السقف.","Rabbit","أرنب 🐰","ruh"],["Z z","زْ","صفير مع اهتزاز الحلق.","Zebra","حمار وحشي 🦓","zuh"]],
+ B:[[["c","a","t"],"cat","قطة 🐱"],[["s","u","n"],"sun","شمس ☀️"],[["b","o","x"],"box","صندوق 📦"],[["p","e","n"],"pen","قلم 🖊️"],[["d","o","g"],"dog","كلب 🐶"],[["f","i","sh"],"fish","سمكة 🐟"]],
+ S:[["I see a red cat","أنا أرى قطة حمراء"],["The sun is hot","الشمس حارة"],["It is a big box","إنه صندوق كبير"],["My pen is blue","قلمي أزرق"]]},
+2:{name:"المستوى الثاني (متوسط)",
+ L:[["Ph","فْ","P وH معاً تنطقان فاء.","Phone","هاتف 📱","fuh"],["Sh","شْ","اجمع الشفتين وأخرج صوت الشين.","Ship","سفينة 🚢","shuh"],["Ch","تشْ","تاء سريعة متبوعة بشين.","Chair","كرسي 🪑","chuh"],["Th","ثْ / ذْ","أخرج طرف اللسان بين الأسنان.","Three","ثلاثة 3️⃣","thuh"],["ee","إي طويلة","مدّ الكسرة بابتسامة.","Tree","شجرة 🌳","ee"],["oo","أُو طويلة","ضمّ الشفتين ومدّ الصوت.","Book","كتاب 📖","ooh"]],
+ B:[[["sh","i","p"],"ship","سفينة 🚢"],[["tr","ee"],"tree","شجرة 🌳"],[["st","ar"],"star","نجمة ⭐"],[["ph","o","ne"],"phone","هاتف 📱"],[["pl","a","net"],"planet","كوكب 🪐"]],
+ S:[["The green tree is tall","الشجرة الخضراء طويلة"],["I read a good book every night","أقرأ كتاباً جيداً كل ليلة"],["Look at the bright star in the sky","انظر إلى النجمة اللامعة"]]},
+3:{name:"المستوى الثالث (متقدم)",
+ L:[["tion","شِن","مقطع شائع في نهاية الأسماء.","Station","محطة 🚉","shun"],["ght","تْ","الحرفان gh صامتان.","Light","ضوء 💡","tuh"],["kn","نْ","K صامت قبل N.","Knowledge","معرفة 🧠","nuh"],["wr","رْ","W صامت قبل R.","Write","يكتب ✍️","ruh"]],
+ B:[[["na","tion"],"nation","أمة 🌍"],[["know","ledge"],"knowledge","معرفة 🧠"],[["br","ight"],"bright","مشرق ✨"],[["dis","cov","er"],"discover","يكتشف 🔭"],[["con","fi","dence"],"confidence","ثقة 🦁"]],
+ S:[["Knowledge is the true key to global success","المعرفة مفتاح النجاح العالمي"],["Scientists continue to discover new planets","يواصل العلماء اكتشاف كواكب جديدة"],["Reading books helps you discover new ideas","القراءة تساعدك على اكتشاف أفكار جديدة"]]}};
+var W; /* working curriculum */
+var POOL=[
+["Fox","ثعلب 🦊",["f","o","x"],1,"The clever fox runs across the green field.","الثعلب الذكي يركض عبر الحقل الأخضر."],
+["Map","خريطة 🗺️",["m","a","p"],1,"We use a map to find the right road.","نستخدم الخريطة لإيجاد الطريق."],
+["Bus","حافلة 🚌",["b","u","s"],1,"The yellow bus arrives at school early.","تصل الحافلة الصفراء مبكراً."],
+["Cup","كوب ☕",["c","u","p"],1,"She drinks warm milk from a blue cup.","تشرب الحليب من كوب أزرق."],
+["Frog","ضفدع 🐸",["f","r","o","g"],1,"A small green frog jumps near the water.","ضفدع صغير يقفز قرب الماء."],
+["Lamp","مصباح 💡",["l","a","m","p"],1,"Turn on the desk lamp when you read.","أشعل المصباح عندما تقرأ."],
+["Duck","بطة 🦆",["d","u","ck"],1,"A happy duck swims in the clear pond.","بطة سعيدة تسبح في البركة."],
+["Train","قطار 🚆",["t","r","ai","n"],1,"The fast train travels between big cities.","القطار السريع يسافر بين المدن."],
+["Rocket","صاروخ 🚀",["r","o","ck","et"],2,"The space rocket launched toward the moon.","انطلق الصاروخ نحو القمر."],
+["Garden","حديقة 🌻",["g","ar","den"],2,"Colorful flowers bloom in our school garden.","تتفتح الزهور في حديقة مدرستنا."],
+["Teacher","معلم 👩‍🏫",["t","ea","cher"],2,"Our teacher explains new lessons with clarity.","يشرح معلمنا الدروس بوضوح."],
+["Dolphin","دولفين 🐬",["d","ol","phin"],2,"The smart dolphin leaps above the waves.","يقفز الدولفين فوق الأمواج."],
+["Library","مكتبة 📚",["l","i","bra","ry"],2,"Students borrow interesting books from the library.","يستعير الطلاب كتباً من المكتبة."],
+["Rainbow","قوس قزح 🌈",["r","ai","n","bow"],2,"A bright rainbow appeared after the rain.","ظهر قوس قزح بعد المطر."],
+["Journey","رحلة 🧳",["j","our","ney"],2,"Every long journey begins with a single step.","كل رحلة تبدأ بخطوة."],
+["Courage","شجاعة 🦁",["c","our","age"],2,"It takes courage to speak a new language.","يتطلب الأمر شجاعة لتتحدث لغة جديدة."],
+["Innovation","ابتكار 💡",["in","no","va","tion"],3,"Innovation drives progress across modern industries.","الابتكار يقود التقدم."],
+["Environment","بيئة 🌍",["en","vi","ron","ment"],3,"Protecting the environment is a shared duty.","حماية البيئة واجب مشترك."],
+["Perseverance","مثابرة 🏔️",["per","se","ver","ance"],3,"Perseverance turns hard goals into reality.","المثابرة تحوّل الأهداف الصعبة إلى واقع."],
+["Curiosity","فضول 🔍",["cu","ri","os","i","ty"],3,"Curiosity is the engine of lifelong learning.","الفضول محرك التعلّم."],
+["Phenomenon","ظاهرة 🌌",["phe","nom","e","non"],3,"The northern lights are a natural phenomenon.","الشفق القطبي ظاهرة طبيعية."],
+["Breakthrough","قفزة نوعية ⚡",["break","through"],3,"Researchers announced a major medical breakthrough.","أعلن الباحثون قفزة طبية كبرى."],
+["Sustainability","استدامة ♻️",["sus","tain","a","bil","i","ty"],3,"Clean energy ensures environmental sustainability.","الطاقة النظيفة تضمن الاستدامة."],
+["Articulate","واضح التعبير 🗣️",["ar","tic","u","late"],3,"Practice helps you articulate complex ideas.","الممارسة تساعدك على التعبير."]];
+var EXTRA=[["Horizon","الأفق 🌅"],["Harmony","انسجام 🎶"],["Momentum","زخم ⚡"],["Blueprint","مخطط 📐"],["Sanctuary","ملاذ 🕊️"],["Velocity","سرعة 🚀"],["Symphony","سيمفونية 🎻"],["Odyssey","رحلة طويلة ⛵"],["Beacon","منارة 🗼"],["Pinnacle","قمة 🏔️"],["Serenity","سكينة 🌿"],["Legacy","إرث 🏛️"],["Luminous","مضيء ✨"],["Diligent","مجتهد 📖"],["Abundant","وفير 🌾"],["Candid","صريح 💬"],["Dynamic","حيوي 🔄"]];
+function fresh(n){
+  var c=POOL.filter(function(p){return !used[p[0]]});
+  if(c.length<n){used={};c=POOL.slice()}
+  var a=shuffle(c.filter(function(p){return p[3]==S.level}),Date.now()).concat(shuffle(c.filter(function(p){return p[3]!=S.level}),Date.now()+7)).slice(0,n);
+  a.forEach(function(p){used[p[0]]=1});return a;
+}
+function cur(){return W[S.level]}
+function reset(){W=JSON.parse(JSON.stringify(CUR));[1,2,3].forEach(function(l){var sd=Date.now()+l;W[l].L=shuffle(W[l].L,sd);W[l].B=shuffle(W[l].B,sd+1);W[l].S=shuffle(W[l].S,sd+2)})}
+
+/* ---- speech ---- */
+function voice(u){try{var v=speechSynthesis.getVoices();for(var i=0;i<v.length;i++){if(/en/i.test(v[i].lang)&&/Samantha|Google US|Zira|Female/.test(v[i].name)){u.voice=v[i];break}}}catch(e){}}
+function clearK(){timers.forEach(clearTimeout);timers=[];var e=document.querySelectorAll(".sp.speaking");for(var i=0;i<e.length;i++)e[i].classList.remove("speaking")}
+function say(t,r){
+  try{if(!window.speechSynthesis)return;var n=Date.now();if(n-LS<120)return;LS=n;clearK();speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(String(t||"").trim());u.lang="en-US";u.rate=r||(S.slow?.56:.9);u.pitch=1.1;voice(u);speechSynthesis.speak(u)}catch(e){}
+}
+function spans(text,cls){return text.split(/\s+/).filter(Boolean).map(function(w,i){return '<span class="sp '+(cls||"")+'" data-i="'+i+'" data-say="'+esc(w.replace(/[^a-zA-Z\'-]/g,""))+'">'+esc(w)+'</span>'}).join(" ")}
+function sync(text,el,rate){
+  try{clearK();if(!window.speechSynthesis)return;speechSynthesis.cancel();
+  var words=text.split(/\s+/).filter(Boolean),sp=el?el.querySelectorAll("[data-i]"):[],rg=[],cu=0;
+  words.forEach(function(w,i){var s=text.indexOf(w,cu);rg.push({i:i,s:s,e:s+w.length,w:w});cu=s+w.length});
+  function hi(i){for(var k=0;k<sp.length;k++)sp[k].classList.remove("speaking");if(sp[i])sp[i].classList.add("speaking")}
+  var r=rate||(S.slow?.56:.9),u=new SpeechSynthesisUtterance(text),nat=false;u.lang="en-US";u.rate=r;u.pitch=1.1;voice(u);
+  u.onboundary=function(e){if(typeof e.charIndex!=="number")return;nat=true;timers.forEach(clearTimeout);timers=[];var m=null;for(var i=rg.length-1;i>=0;i--){if(e.charIndex>=rg[i].s){m=rg[i];break}}if(m)hi(m.i)};
+  u.onstart=function(){hi(0);var el2=0;rg.forEach(function(x,i){timers.push(setTimeout(function(){if(!nat)hi(i)},el2));el2+=Math.max(260,(x.w.length*64+130)/r)})};
+  u.onend=function(){setTimeout(clearK,180)};u.onerror=clearK;speechSynthesis.speak(u)}catch(e){}
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest("[data-say],[data-sync],[data-lv],[data-t]"):null;if(!t)return;
+  if(t.hasAttribute("data-lv")){S.level=+t.getAttribute("data-lv");var o=document.querySelectorAll(".lo");for(var i=0;i<o.length;i++)o[i].classList.remove("on");t.classList.add("on");return}
+  if(t.hasAttribute("data-t")){tab(t.getAttribute("data-t"),t);return}
+  if(t.hasAttribute("data-sync")){var r=t.getAttribute("data-r");sync(t.getAttribute("data-sync"),$(t.getAttribute("data-el")),r?+r:undefined);return}
+  say(t.getAttribute("data-say"),t.getAttribute("data-r")?+t.getAttribute("data-r"):undefined);
+});
+function sbtn(text,id){return '<button class="btn sm" data-sync="'+esc(text)+'" data-el="'+id+'">🔊</button> <button class="btn b4 sm" data-sync="'+esc(text)+'" data-el="'+id+'" data-r=".52">🐢</button>'}
+function wbtn(w){return '<button class="btn sm" data-say="'+esc(w)+'">🔊</button> <button class="btn b4 sm" data-say="'+esc(w)+'" data-r=".52">🐢</button>'}
+
+/* ---- progress ---- */
+function save(){store("tfh_p",JSON.stringify({stars:S.stars,scores:S.scores.slice(-50),last:S.last,streak:S.streak}))}
+function load(){
+  var p=jp(store("tfh_p"),{}),t=new Date().toISOString().slice(0,10),y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  S.stars=Math.max(0,+p.stars||0);S.scores=Array.isArray(p.scores)?p.scores.filter(function(x){return typeof x==="number"}):[];
+  S.streak=p.last===t?(p.streak||1):p.last===y?(p.streak||0)+1:1;S.last=t;
+  $("stars").textContent=S.stars;$("cs").textContent=S.stars;$("streak").textContent=S.streak;accUp();save();
+}
+function accUp(){$("acc").textContent=S.scores.length?Math.round(S.scores.reduce(function(a,b){return a+b},0)/S.scores.length)+"%":"100%"}
+function addStars(n){S.stars+=n;$("stars").textContent=S.stars;$("cs").textContent=S.stars;save()}
+function printCert(){
+  var avg=S.scores.length?S.scores.reduce(function(a,b){return a+b},0)/S.scores.length:0;
+  if(S.stars<30||S.scores.length<3||avg<70){alert("🎓 لفتح الشهادة: اجمع 30 نجمة وأتمّ 3 تمارين نطق بدقة 70% فأكثر.\nرصيدك: "+S.stars+" نجمة، "+S.scores.length+" تمرين.");return}
+  if(S.name==="زائر"){var n=clean(prompt("اكتب اسمك ليظهر على الشهادة:"),30);if(!n)return;S.name=n;$("cn").textContent=n}
+  window.print();
+}
+
+/* ---- app flow ---- */
+function startApp(){
+  try{
+    S.name=clean($("nm").value,30)||"زائر";S.grade=clean($("gr").value,12)||"عام";
+    reset();load();
+    $("dn").textContent=S.name;$("dg").textContent=S.grade;$("dl").textContent=cur().name;$("cn").textContent=S.name;$("cg").textContent=S.grade;$("cl").textContent=cur().name;
+    $("login").classList.add("hidden");$("app").classList.remove("hidden");
+    S.li=0;S.bi=0;S.si=0;vault=jp(store("tfh_v"),[]);
+    renderLetters();renderBlend();renderSent();renderQuiz();xray("Knowledge");initRole();renderVault();
+  }catch(e){alert("حدث خطأ: "+e.message)}
+}
+function switchStudent(){clearK();$("app").classList.add("hidden");$("login").classList.remove("hidden")}
+function tab(n,b){
+  clearK();var t=document.querySelectorAll(".tab"),i;for(i=0;i<t.length;i++)t[i].classList.add("hidden");$("t-"+n).classList.remove("hidden");
+  var bs=document.querySelectorAll(".tb");for(i=0;i<bs.length;i++)bs[i].classList.remove("on");if(b)b.classList.add("on");
+}
+function toggleSlow(){S.slow=!S.slow;$("slowBtn").textContent=S.slow?"🐢 وضع بطيء":"🐢 نطق عادي"}
+function reshuffle(){used={};reset();S.li=S.bi=S.si=0;renderLetters();renderBlend();renderSent();renderQuiz();alert("🎲 تم توليد مجموعة جديدة لك!")}
+
+/* ---- 1 letters ---- */
+function renderLetters(){
+  var L=cur().L,g=$("lg");g.innerHTML="";
+  L.forEach(function(x,i){var d=document.createElement("div");d.className="tile"+(i===S.li?" on":"");d.innerHTML="<b>"+esc(x[0])+"</b><span>"+esc(x[1])+"</span>";
+    d.onclick=function(){S.li=i;renderLetters();$("x1").classList.add("hidden");sayLetter(0)};g.appendChild(d)});
+  var c=L[S.li]||L[0];$("lb").textContent=c[0];$("ls").textContent="الصوت: "+c[1];$("lt").textContent=c[2];$("le").textContent=c[3];$("la").textContent=c[4];
+}
+function sayLetter(sl){var c=cur().L[S.li];if(c)say(c[5]||pure(c[0]),sl?.5:.78)}
+function sayLetterWord(sl){var c=cur().L[S.li];if(c)say(c[3],sl?.54:(S.slow?.58:.88))}
+
+/* ---- generic AI-like expansion ---- */
+function expand(id){
+  var box=$(id),n=3,it=fresh(n),stage={x1:1,x2:2,x3:3,x4:4}[id];
+  box.classList.remove("hidden");
+  it.forEach(function(p){addVault(p[0],p[1],"توسّع AI")});
+  if(stage===2){var nb=it.map(function(p){return [p[2],p[0].toLowerCase(),p[1]]});cur().B=cur().B.concat(nb);S.bi=cur().B.length-nb.length;renderBlend()}
+  if(stage===3){var ns=it.map(function(p){return [p[4].replace(/\.$/,""),p[5]]});cur().S=cur().S.concat(ns);S.si=cur().S.length-ns.length;renderSent()}
+  var h='<div class="row" style="justify-content:space-between;margin-bottom:6px"><b style="color:var(--am)">✨ كلمات وجمل جديدة لم تظهر من قبل</b><span><button class="btn b3 sm" onclick="expand(\''+id+'\')">🔄 دفعة أخرى</button> <button class="btn b5 sm" onclick="document.getElementById(\''+id+'\').classList.add(\'hidden\')">✕</button></span></div>';
+  it.forEach(function(p){var lid="e"+(++S.uid);
+    h+='<div class="sub" style="display:block"><div class="row" style="justify-content:space-between"><div><b class="ltr" style="color:var(--cy);font-size:17px">'+esc(p[0])+'</b> <span class="mut">'+esc(p[1])+' • '+esc(p[2].join("+"))+'</span></div><div>'+wbtn(p[0])+'</div></div>'+
+    '<div class="row" style="justify-content:space-between;margin-top:6px"><div id="'+lid+'" class="wl l sm2" style="flex:1">'+spans(p[4],"s")+'</div><div>'+sbtn(p[4],lid)+'</div></div><div class="mut">'+esc(p[5])+'</div></div>'});
+  box.innerHTML=h;win();
+}
+
+/* ---- 2 blend ---- */
+function renderBlend(){
+  var B=cur().B,i=S.bi%B.length,it=B[i];$("bm").textContent="المعنى: "+it[2];$("bp").textContent="كلمة "+(i+1)+" من "+B.length;
+  var b=$("bt");b.innerHTML="";it[0].forEach(function(p,k){var x=document.createElement("button");x.className="chipS";x.id="bc"+k;x.textContent=p;
+    x.onclick=function(){x.classList.add("lit");say(pure(p),.76);setTimeout(function(){x.classList.remove("lit")},500)};b.appendChild(x)});
+}
+function blendSteps(){var it=cur().B[S.bi%cur().B.length];it[0].forEach(function(p,k){setTimeout(function(){var e=$("bc"+k);if(e){e.classList.add("lit");setTimeout(function(){e.classList.remove("lit")},480)}LS=0;say(pure(p),.76)},k*750)})}
+function blendWord(sl){var it=cur().B[S.bi%cur().B.length],c=document.querySelectorAll(".chipS"),i;for(i=0;i<c.length;i++)c[i].classList.add("lit");say(it[1],sl?.52:(S.slow?.58:.88));win();setTimeout(function(){for(i=0;i<c.length;i++)c[i].classList.remove("lit")},800)}
+function nextBlend(){S.bi++;$("x2").classList.add("hidden");renderBlend()}
+
+/* ---- 3 sentences ---- */
+function curSent(){var a=cur().S;return a[S.si%a.length]}
+function renderSent(){var s=curSent(),c=$("sw");c.innerHTML=spans(s[0]);c.querySelectorAll(".sp").forEach(function(x){x.id="sw"+x.getAttribute("data-i")});$("sa").textContent=s[1];$("sr").classList.add("hidden")}
+function nextSent(){clearK();S.si++;$("x3").classList.add("hidden");renderSent()}
+function saySent(sl){sync(curSent()[0],$("sw"),sl?.52:undefined)}
+function toggleMic(){
+  var R=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!R){alert("⚠️ المتصفح لا يدعم التعرف الصوتي. افتح التطبيق في Google Chrome.");return}
+  if(recOn&&rec){rec.stop();return}
+  rec=new R();rec.lang="en-US";rec.interimResults=false;rec.maxAlternatives=1;var b=$("mic");
+  rec.onstart=function(){recOn=true;b.textContent="⏹️ جاري الاستماع..."};
+  rec.onresult=function(e){evalSpeech(e.results[0][0].transcript)};
+  rec.onerror=function(e){alert("تعذّر التقاط الصوت ("+e.error+"). تأكد من السماح للميكروفون.")};
+  rec.onend=function(){recOn=false;b.textContent="🎤 اقرأ بصوتك"};
+  try{rec.start()}catch(e){}
+}
+function evalSpeech(sp){
+  var tw=curSent()[0].split(/\s+/).filter(Boolean),sc=sp.toLowerCase().replace(/[^a-z\s]/g,"").split(/\s+/),ok=0;S.missed=[];
+  tw.forEach(function(w,i){var cw=w.toLowerCase().replace(/[^a-z]/g,""),e=$("sw"+i);if(!e)return;e.classList.remove("ok","bad");
+    if(sc.indexOf(cw)>-1){ok++;e.classList.add("ok")}else{e.classList.add("bad");S.missed.push(w);addVault(w,"كلمة تحتاج تدريب","مصحح النطق")}});
+  var p=Math.round(ok/tw.length*100);S.scores.push(p);save();accUp();
+  $("sr").classList.remove("hidden");$("heard").textContent=sp;$("sc").textContent="الدقة: "+p+"%";
+  if(p>=80){win();addStars(3);$("sf").innerHTML='<span style="color:#6ee7b7">🎉 ممتاز يا '+esc(S.name)+'! (+3 نجوم)</span>'}
+  else{lose();$("sf").innerHTML='<span style="color:#fca5a5">💡 انقر على الكلمات الحمراء لسماعها ثم أعد المحاولة.<br>'+S.missed.map(function(w){return esc(w)+" ("+esc(syl(w).join("-"))+")"}).join(" • ")+'</span>'}
+}
+
+/* ---- 4 studio ---- */
+var LEX={discover:["Discover","يكتشف","verb","Scientists continue to discover new planets.","يواصل العلماء اكتشاف كواكب جديدة."],success:["Success","النجاح","noun","Hard work is the foundation of lasting success.","العمل الجاد أساس النجاح."],confidence:["Confidence","الثقة بالنفس","noun","Practice gives you the confidence to speak fluently.","الممارسة تمنحك الثقة."],travel:["Travel","السفر","verb / noun","Many people love to travel in summer.","يحب كثيرون السفر في الصيف."]};
+function qs(w){$("st").value=w;studio()}
+function studio(){
+  var q=clean($("st").value,40);if(!q){alert("اكتب كلمة إنجليزية أولاً!");return}
+  var o=$("so");o.classList.remove("hidden");o.innerHTML="⏳ جاري التحليل...";
+  var lw=q.toLowerCase().replace(/[^a-z-]/g,"");
+  if(LEX[lw]){showWord({word:LEX[lw][0],ar:LEX[lw][1],pos:LEX[lw][2],ex:LEX[lw][3],exAr:LEX[lw][4],def:""});return}
+  var cap=q.charAt(0).toUpperCase()+q.slice(1).toLowerCase(),r={word:cap,ar:"كلمة للتدريب",pos:"",ex:"",exAr:"",def:""};
+  try{fetch("https://api.dictionaryapi.dev/api/v2/entries/en/"+encodeURIComponent(lw)).then(function(x){return x.ok?x.json():null}).then(function(d){
+    var m=d&&d[0]&&d[0].meanings&&d[0].meanings[0];if(m){var df=(m.definitions&&m.definitions[0])||{};r.pos=m.partOfSpeech||"";r.def=df.definition||"";r.ex=df.example||""}
+    showWord(r)}).catch(function(){showWord(r)})}catch(e){showWord(r)}
+}
+function showWord(r){
+  var ex=r.ex||("We practiced pronouncing "+r.word.toLowerCase()+" with great accuracy."),lid="sl"+(++S.uid);
+  $("so").innerHTML='<div class="row" style="justify-content:space-between"><div><b class="ltr" style="font-size:28px;color:var(--cy)">'+esc(r.word)+'</b><div style="color:var(--am);font-weight:700">'+esc(r.ar)+' <span class="mut">'+esc(r.pos)+'</span></div><div class="mut">المقاطع: '+esc(syl(r.word).join("-"))+'</div></div><div>'+wbtn(r.word)+'</div></div>'+
+   (r.def?'<p style="margin:8px 0;line-height:1.7" class="ltr">'+esc(r.def)+'</p>':'')+
+   '<div class="sub" style="display:block"><div id="'+lid+'" class="wl l sm2">'+spans(ex,"s")+'</div><div>'+sbtn(ex,lid)+'</div>'+(r.exAr?'<div class="mut">'+esc(r.exAr)+'</div>':'')+'</div>';
+  addVault(r.word,r.ar,"الاستوديو");win();addStars(2);
+}
+
+/* ---- 5 quiz ---- */
+function renderQuiz(){
+  var B=cur().B,t=B[Math.floor(Math.random()*B.length)];S.quiz=t;$("qf").textContent="";$("x4").classList.add("hidden");
+  var o=shuffle(B,Date.now()).slice(0,3);if(!o.some(function(x){return x[1]===t[1]}))o[0]=t;o=shuffle(o,Date.now()+9);
+  var q=$("qo");q.innerHTML="";o.forEach(function(x){var b=document.createElement("button");b.className="btn b5";b.style.cssText="font-size:19px;padding:14px";b.textContent=x[1];
+    b.onclick=function(){if(x[1]===S.quiz[1]){win();$("qf").innerHTML='<span style="color:#6ee7b7">✅ أحسنت! '+esc(x[1])+' ('+esc(x[2])+') (+2 نجمة)</span>';addStars(2)}else{lose();$("qf").innerHTML='<span style="color:#fca5a5">❌ حاول مرة أخرى، استمع ببطء!</span>'}};q.appendChild(b)});
+}
+function quizAudio(sl){if(S.quiz)say(S.quiz[1],sl?.52:(S.slow?.58:.86))}
+
+/* ---- 6 xray ---- */
+function syl(w){w=String(w||"").trim();if(w.length<=3)return [w];var m=w.match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy](?=[^aeiouy]))?/gi);if(!m||!m.length)return [w];var j=m.join("");if(j.length<w.length)m[m.length-1]+=w.slice(j.length);return m}
+function xray(f){
+  var raw=f||$("xi").value.trim()||"Knowledge",w=raw.replace(/[^a-zA-Z]/g,"")||"Knowledge";$("xi").value=w;S.xw=w;var lw=w.toLowerCase(),s=syl(w),b=$("xb");b.innerHTML="";
+  s.forEach(function(x,k){var d=document.createElement("div");d.className="xs";var h="";
+    for(var i=0;i<x.length;i++){var ch=x[i],l=ch.toLowerCase(),sil=(lw.indexOf("kn")===0&&k===0&&i===0&&l==="k")||(lw.indexOf("wr")===0&&k===0&&i===0&&l==="w")||(k===s.length-1&&i===x.length-1&&l==="e"&&lw.length>3);
+      h+=sil?'<span class="xsl">'+ch+'</span>':("aeiouy".indexOf(l)>-1?'<span class="xv">'+ch+'</span>':'<span>'+ch+'</span>')}
+    d.innerHTML=h;d.onclick=function(){say(pure(x),.76)};b.appendChild(d)});
+  var n=[];if(lw.indexOf("kn")===0)n.push("حرف K صامت قبل N.");if(lw.indexOf("wr")===0)n.push("حرف W صامت قبل R.");if(lw.indexOf("ght")>-1)n.push("الحرفان gh صامتان في ght.");if(lw.length>3&&lw.slice(-1)==="e")n.push("حرف E في النهاية غالباً صامت.");if(lw.indexOf("tion")>-1)n.push("المقطع tion يُنطق (شِن).");
+  $("xe").textContent="🧠 تحليل النطق: "+(n.length?n.join(" • "):"جميع الحروف منطوقة بوضوح.");
+}
+function xrayFull(sl){say(S.xw,sl?.52:(S.slow?.58:.88))}
+
+/* ---- 7 roleplay ---- */
+var RP={g:[["Hello! Welcome to Tofaha Academy. What is your name?","مرحباً! ما اسمك؟"],["Nice to meet you! What is your favorite hobby?","سعيد بلقائك! ما هوايتك؟"],["That sounds wonderful! Keep practicing every day.","رائع! واصل التدريب."]],
+c:[["Good morning! Welcome to Star Cafe. What would you like to order?","صباح الخير! ماذا تود أن تطلب؟"],["Great choice! Would you like anything else to drink?","اختيار رائع! هل تود شيئاً آخر؟"]],
+a:[["Hello! May I see your passport and boarding pass, please?","هل لي بجواز سفرك وبطاقة الصعود؟"],["Thank you. Have a safe and pleasant flight!","شكراً. رحلة آمنة!"]],
+i:[["Welcome! Tell me briefly about your strengths and goals.","حدثني عن نقاط قوتك وأهدافك."],["Thank you for your thoughtful answers. Best of luck!","شكراً لإجاباتك. بالتوفيق!"]]};
+function initRole(){rpStep=0;$("rf").innerHTML="";var f=RP[$("rs").value][0];addMsg("ai",f[0],f[1])}
+function addMsg(who,en,ar){
+  var d=document.createElement("div"),lid="rp"+(++S.uid);d.className="msg "+(who==="ai"?"ai":"us");
+  d.innerHTML='<div id="'+lid+'" class="wl l sm2">'+spans(en,"s")+'</div>'+(ar?'<div class="mut">'+esc(ar)+'</div>':'')+'<div style="margin-top:4px">'+sbtn(en,lid)+'</div>';
+  $("rf").appendChild(d);$("rf").scrollTop=$("rf").scrollHeight;if(who==="ai")sync(en,$(lid));
+}
+function roleSend(){
+  var t=clean($("ri").value,200);if(!t)return;$("ri").value="";addMsg("us",t,"ردّك ✅");addStars(1);win();
+  var st=RP[$("rs").value];rpStep=(rpStep+1)%st.length;setTimeout(function(){addMsg("ai",st[rpStep][0],st[rpStep][1])},650);
+}
+function roleMic(){
+  var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert("⚠️ الميكروفون غير مدعوم، اكتب في المربع.");return}
+  var r=new R(),b=$("rm");r.lang="en-US";b.textContent="⏹️ تحدّث...";r.onresult=function(e){$("ri").value=e.results[0][0].transcript;roleSend()};r.onend=function(){b.textContent="🎤 رد بصوتك"};try{r.start()}catch(e){b.textContent="🎤 رد بصوتك"}
+}
+
+/* ---- 8 vault ---- */
+function addVault(w,ar,src){
+  w=clean(w,60);if(!w)return;for(var i=0;i<vault.length;i++){if(vault[i].w.toLowerCase()===w.toLowerCase())return}
+  vault.unshift({w:w,ar:clean(ar,200),s:clean(src,80)});vault=vault.slice(0,200);store("tfh_v",JSON.stringify(vault));renderVault();
+}
+function clearVault(){vault=[];store("tfh_v","[]");$("vb").classList.add("hidden");renderVault()}
+function genVault(){
+  var n=+$("vn").value||15,it=fresh(Math.min(n,POOL.length)),b=$("vb");
+  it.forEach(function(p){addVault(p[0],p[1],"توليد AI")});
+  var need=n-it.length;if(need>0)shuffle(EXTRA,Date.now()).slice(0,need).forEach(function(x){addVault(x[0],x[1],"توليد AI")});
+  b.classList.remove("hidden");b.textContent="✅ تمت إضافة كلمات جديدة. الإجمالي: "+vault.length;win();
+}
+function renderVault(){
+  $("vc").textContent=vault.length;var b=$("vl");
+  if(!vault.length){b.innerHTML='<div class="mut">حقيبتك فارغة — اضغط «ولّد الآن».</div>';return}
+  b.innerHTML=vault.map(function(v){return '<div class="sub"><div><b class="ltr" style="color:var(--cy);font-size:17px">'+esc(v.w)+'</b><div style="font-size:12.5px">'+esc(v.ar)+'</div><div style="font-size:11px;color:var(--am)">'+esc(v.s)+'</div></div><div>'+wbtn(v.w)+'</div></div>'}).join("");
+}
+
+/* ---- links & telegram ---- */
+function openLink(u){
+  if(!/^https:\/\//.test(String(u||"")))return;
+  try{if(window.Telegram&&Telegram.WebApp&&/^https:\/\/t\.me\//.test(u)){Telegram.WebApp.openTelegramLink(u);return}}catch(e){}
+  window.open(u,"_blank","noopener");
+}
+window.addEventListener("load",function(){
+  try{var s=document.createElement("script");s.src="https://telegram.org/js/telegram-web-app.js";s.async=true;
+    s.onload=function(){try{if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}}catch(e){}};document.head.appendChild(s)}catch(e){}
+  try{if(window.speechSynthesis)speechSynthesis.getVoices()}catch(e){}
+});
+</script>
+</body>
+</html>
